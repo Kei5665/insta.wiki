@@ -39,7 +39,7 @@ Postモデルから受け取ったidの投稿を探して、その投稿にlike�
     like_posts << post
   end
 ```
-中間テーブル（likes）にレコードが一つインサートされます。これでいいね完了です。
+中間テーブル（likes）にレコードが一つインサートされます[railsガイド](https://railsguides.jp/association_basics.html#has-many%E3%81%A7%E8%BF%BD%E5%8A%A0%E3%81%95%E3%82%8C%E3%82%8B%E3%83%A1%E3%82%BD%E3%83%83%E3%83%89-collection-object)。これでいいね完了です。
 
 ## いいねを消す
 
