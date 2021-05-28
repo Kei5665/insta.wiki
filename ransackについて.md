@@ -1,3 +1,9 @@
+## ransackの手順
+1. ルートでユーザーresourceの中にserchを入れる。user/searchを受け取ったらuserコントローラーのsearchアクションに飛ばす。
+2. viewで検索フォームを作り、値を代入できる、飛び先はuser/serchにする
+3. userのサーチアクションには、フォームの値を受け取り、その値を元にユーザーモデルで曖昧検索を実行する様に記述する。
+4. 検索してきたデータをActiveRecord_Relationのオブジェクトに変換。
+5. viewのuser/serch.erbに結果をeachで回して表示させる。
 ルーティングに7つのアクション以外を追加するときには今回のようにcollectionを使います。
 ```
 Rails.application.routes.draw do
@@ -82,9 +88,3 @@ User.where("name LIKE?", "%あ%")
 
 <%= link_to 'Top', users_path %>
 ```
-## ransackの手順
-1. ルートでユーザーresourceの中にserchを入れる。user/searchを受け取ったらuserコントローラーのsearchアクションに飛ばす。
-2. viewで検索フォームを作り、値を代入できる、飛び先はuser/serchにする
-3. userのサーチアクションには、フォームの値を受け取り、その値を元にユーザーモデルで曖昧検索を実行する様に記述する。
-4. 検索してきたデータをActiveRecord_Relationのオブジェクトに変換。
-5. viewのuser/serch.erbに結果をeachで回して表示させる。
