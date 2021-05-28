@@ -1,3 +1,14 @@
+ルーティングに7つのアクション以外を追加するときには今回のようにcollectionを使います。
+```
+Rails.application.routes.draw do
+  resources :users do
+    collection do
+      get 'search'
+    end
+  end
+end
+```
+- コントローラー
 ```
   def search
     @results = @q.result
