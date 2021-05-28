@@ -5,8 +5,8 @@
 4. 検索してきたデータをActiveRecord_Relationのオブジェクトに変換。
 5. viewのuser/serch.erbに結果をeachで回して表示させる。
 ルーティングに7つのアクション以外を追加するときには今回のようにcollectionを使います。
-```
 - ルート
+```
 Rails.application.routes.draw do
   resources :users do
     collection do
