@@ -81,8 +81,33 @@ app/views/posts/search.html.slim (検索一覧)
 
 ## この時点で不明なところ
 1. 入力フォームのform_withの詳細
-2. @postsの中身
+- @postsの中身
 
 ## 入力フォームの不明な点
 - model: search_form(サーチフォームモデルなんてない)
-- scope: :q,()
+`@search_form = SearchPostsForm.new(search_post_params)`
+とあったんでSearchPostsFormのことだと理解。
+- scope: :q,(見たことない)
+scopeオプションを使うことによってそれぞれの値は、params[:search]というパラメータに格納される。:qはそれぞれをハッシュでやって格納したやつ。paramsハッシュというらしい。[Action Controller の概要 \- Railsガイド](https://railsguides.jp/action_controller_overview.html#%E3%83%91%E3%83%A9%E3%83%A1%E3%83%BC%E3%82%BF)
+- binding pry
+```
+=> <ActionController::Parameters {"utf8"=>"✓", "q"=>{"body"=>"", "comment_body"=>"test", "username"=>"kei"}, "commit"=>"Search", "controller"=>"posts", "action"=>"search"} permitted: false>
+```
+URLにハッシュ型で渡されている
+- URL
+```
+/posts/search?utf8=✓&q%5Bbody%5D=&q%5Bcomment_body%5D=test&q%5Busername%5D=kei&commit=Search
+```
+- application_controller
+```
+  def set_search_posts_form
+    @search_form = SearchPostsForm.new(search_post_params)
+  end
+
+  def search_post_params
+    
+    params.fetch(:q, {}).permit(:body, :comment_body, :username)
+  end
+```
+
+
