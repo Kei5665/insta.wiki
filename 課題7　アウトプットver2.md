@@ -81,7 +81,7 @@ app/views/posts/search.html.slim (検索一覧)
 
 ## この時点で不明なところ
 1. 入力フォームのform_withの詳細
-- @postsの中身
+2. @postsの中身
 
 ## 入力フォームの不明な点
 - model: search_form(サーチフォームモデルなんてない)
