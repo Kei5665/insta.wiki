@@ -27,7 +27,7 @@ app/views/posts/_search.html.slim (入力フォーム)
     end
 ```
 ## postコントローラーのsearchアクション
-入力フォームの値を受け取ってデータを検索。取ってきたデータを@postsに格納。
+やってることは入力フォームの値を受け取ってデータを検索。取ってきたデータを@postsに格納。
 ```
   def search
     @posts = @search_form.search.includes(:user).page(params[:page])
@@ -43,9 +43,8 @@ app/views/posts/search.html.slim (検索一覧)
             h2.text-center
                 | 検索結果: #{@posts.total_count}件
             = render @posts
-            = paginate @posts
 ```
-一通りの流れはこういう感じ。
+一通りの流れはこんな感じ。
 
 
 ## この時点でざっくりまとめる
@@ -53,9 +52,11 @@ app/views/posts/search.html.slim (検索一覧)
 
 ## この時点で不明なところ
 1. 入力フォームのform_withの詳細
-- @postsの中身
+2. @postsの中身（@serch_form,serch,include(:user）,page(params[:page])が不明)
 
-## 入力フォームの不明な点
+## 謎解き
+
+1. 入力フォームの不明な点
 - model: search_form(サーチフォームモデルなんてない)
 `@search_form = SearchPostsForm.new(search_post_params)`
 とあったんでSearchPostsFormのことだと理解。
