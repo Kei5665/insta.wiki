@@ -6,35 +6,6 @@
 - ransackなどの検索用のGemは使わず、フォームオブジェクト、ActiveModelを使って実装する
 - 検索時のパスは/posts/searchとする
 
-## わからなかったこと
-- フォームオブジェクト
-- ActiveModel
-- scope
-- collection
-
-## フォームオブジェクトとは
-form_withのmodelオプションにActive Record以外のオブジェクトを渡すデザインパターン
-form_withのmodelオプションに渡すオブジェクト自体もform objectと呼ぶ。
-DBを使わない検索フォームなどを実装する時に、ActiveRecordを使用したフォームと同じように書くことで可読性が上がる。
-
-## scopeとは
-scopeとは、クラスメソッドを使う際、可読性を保つためにあるもの。コントローラ側で検索メソッドを書く必要がなくなる。
-Post.body_contain(kei)と書くと、投稿のbodyカラムに「kei」が含まれる投稿を検索してくれる
-
-## ActiveRecordとは
-一言で言えば「RubyとSQLの翻訳機」です。
-
-基本的にDBにはDB言語としてSQLが使われています。
-SQLでないとDBの操作ができません。
-
-しかし、RailsにはModelにActiveRecordが適用されているおかげで、Rubyを用いてDBからデータを探したり、持ってきたりすることができます。
-どのDBを使用してもRubyで統一できる,Rubyで直感的に書けるなどが利点
-
-## Active Modelとは
-データベースを作成しなくてもActiveRecordの機能が使えるモジュール。
-
-## collection
-resouceルーティングで、基本の7つ以外のルーティングを設定するときに使う。現場rails p.236
 # ここからは実装について
 ## 入力フォーム
 app/views/posts/_search.html.slim (入力フォーム)
@@ -111,3 +82,33 @@ URLにハッシュ型で渡されている
 ```
 
 
+
+## わからなかったこと
+- フォームオブジェクト
+- ActiveModel
+- scope
+- collection
+
+## フォームオブジェクトとは
+form_withのmodelオプションにActive Record以外のオブジェクトを渡すデザインパターン
+form_withのmodelオプションに渡すオブジェクト自体もform objectと呼ぶ。
+DBを使わない検索フォームなどを実装する時に、ActiveRecordを使用したフォームと同じように書くことで可読性が上がる。
+
+## scopeとは
+scopeとは、クラスメソッドを使う際、可読性を保つためにあるもの。コントローラ側で検索メソッドを書く必要がなくなる。
+Post.body_contain(kei)と書くと、投稿のbodyカラムに「kei」が含まれる投稿を検索してくれる
+
+## ActiveRecordとは
+一言で言えば「RubyとSQLの翻訳機」です。
+
+基本的にDBにはDB言語としてSQLが使われています。
+SQLでないとDBの操作ができません。
+
+しかし、RailsにはModelにActiveRecordが適用されているおかげで、Rubyを用いてDBからデータを探したり、持ってきたりすることができます。
+どのDBを使用してもRubyで統一できる,Rubyで直感的に書けるなどが利点
+
+## Active Modelとは
+データベースを作成しなくてもActiveRecordの機能が使えるモジュール。
+
+## collection
+resouceルーティングで、基本の7つ以外のルーティングを設定するときに使う。現場rails p.236
