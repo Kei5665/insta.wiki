@@ -6,15 +6,16 @@
 - ransackなどの検索用のGemは使わず、フォームオブジェクト、ActiveModelを使って実装する
 - 検索時のパスは/posts/searchとする
 
-# ここからは実装について
+# 実装について
 ## 入力フォーム
 app/views/posts/_search.html.slim (入力フォーム)
+
+入力フォームは以下。本文、コメント、ユーザー名を検索できる。
 ```
 = form_with model: search_form, url: search_posts_path, scope: :q, class: 'form-inline my-2 my-lg-0 mr-auto', method: :get, local: true do |f|
   = f.search_field :body, class: 'form-control mr-sm-2', placeholder: '本文'
   = f.search_field :comment_body, class: 'form-control mr-sm-2', placeholder: 'コメント'
   = f.search_field :username, class: 'form-control mr-sm-2', placeholder: 'ユーザー名'
-  = f.submit 'Search', class: 'btn btn-outline-success my-2 my-sm-0'
 ```
 
 ## ルーティング
