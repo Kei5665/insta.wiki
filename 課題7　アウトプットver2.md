@@ -54,35 +54,48 @@ app/views/posts/search.html.slim (検索一覧)
 1. 入力フォームのform_withの詳細
 2. @postsの中身（@serch_form,serch,include(:user）,page(params[:page])が不明)
 
-## 謎解き
+# 謎解き(2から)
 
-1. 入力フォームの不明な点
-- model: search_form(サーチフォームモデルなんてない)
-`@search_form = SearchPostsForm.new(search_post_params)`
-とあったんでSearchPostsFormのことだと理解。
-- scope: :q,(見たことない)
-scopeオプションを使うことによってそれぞれの値は、params[:search]というパラメータに格納される。:qはそれぞれをハッシュでやって格納したやつ。paramsハッシュというらしい。[Action Controller の概要 \- Railsガイド](https://railsguides.jp/action_controller_overview.html#%E3%83%91%E3%83%A9%E3%83%A1%E3%83%BC%E3%82%BF)
-- binding pry
-```
-=> <ActionController::Parameters {"utf8"=>"✓", "q"=>{"body"=>"", "comment_body"=>"test", "username"=>"kei"}, "commit"=>"Search", "controller"=>"posts", "action"=>"search"} permitted: false>
-```
-URLにハッシュ型で渡されている
-- URL
-```
-/posts/search?utf8=✓&q%5Bbody%5D=&q%5Bcomment_body%5D=test&q%5Busername%5D=kei&commit=Search
-```
+## @serch_formについて
+フォームで入力した値を受け取り、SearchPostsFormで新しいインスタンスを作っています。
 - application_controller
 ```
+    # ヘッダー部分（=共通部分）に検索フォームを置くのでApplicationControllerに実装する
   def set_search_posts_form
     @search_form = SearchPostsForm.new(search_post_params)
   end
 
   def search_post_params
-    
     params.fetch(:q, {}).permit(:body, :comment_body, :username)
   end
 ```
+SearchPostsFormモデルでnewするとどうなるかというと、データベースに新しいデータが作られるのではなく、？
+- search_post_form.rb
+```
+class SearchPostsForm
+  include ActiveModel::Model
+  include ActiveModel::Attributes
 
+  attribute :body, :string
+  attribute :comment_body, :string
+  attribute :username, :string
+
+  def search
+    scope = Post.distinct
+    scope = splited_bodies.map { |splited_body| scope.body_contain(splited_body) }.inject { |result, scp| result.or(scp) } if body.present?
+    scope = scope.comment_body_contain(body) if comment_body.present?
+    scope = scope.username_contain(username) if username.present?
+    scope
+  end
+  
+  private
+
+  def splited_bodies
+    body.strip.split(/[[:blank:]]+/)
+  end
+  
+end
+```
 
 
 ## わからなかったこと
