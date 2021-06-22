@@ -34,7 +34,7 @@ SQLでないとDBの操作ができません。
 データベースを作成しなくてもActiveRecordの機能が使えるモジュール。
 
 ## collection
-resouceルーティングで、基本の7つ以外のルーティングを設定するときに使う。
+resouceルーティングで、基本の7つ以外のルーティングを設定するときに使う。現場rails p.236
 # ここからは実装について
 ## 入力フォーム
 app/views/posts/_search.html.slim (入力フォーム)
