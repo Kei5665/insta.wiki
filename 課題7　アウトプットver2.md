@@ -73,6 +73,7 @@ SearchPostsFormモデルでnewすると入力したデータを@search_formに�
 
 
 ## searchメソッドについて
+Post.distinctは重複するデータを取り除くSQLを発行させる。
 ```
 - search_posts_form.rb
 　def search
@@ -81,6 +82,7 @@ SearchPostsFormモデルでnewすると入力したデータを@search_formに�
     scope
   end
 ```
+
 # 謎解き(1)
 ## model: search_form
 格納するインスタンスの指定をしている。(renderされており、元々は@search_formを受け取っている)
@@ -90,10 +92,21 @@ SearchPostsFormモデルでnewすると入力したデータを@search_formに�
 ## url: search_posts_path"
 送信先をpostsコントローラーのsearchアクションにしている
 
-## scope: :q,
-???
+## scope: :q
+- 実際のHTML
+```
+それぞれのname属性が
+name="q[body]"
+name="q[comment_body]"
+name="q[username]
+```
+spopeオブジェクトに渡した値がname値のプレフィックス(接頭語)になっている
 
-GETリクエストのパラメータをクエリと呼ぶのが一般的で、省略して"q"とするのが慣例のようですね
+name = "q[name名]"
+
+という形でパラメータが送信されている。
+
+理由は？？？
 
 ## わからなかったこと
 - フォームオブジェクト
