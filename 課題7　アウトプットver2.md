@@ -69,34 +69,31 @@ app/views/posts/search.html.slim (検索一覧)
     params.fetch(:q, {}).permit(:body, :comment_body, :username)
   end
 ```
-SearchPostsFormモデルでnewするとどうなるかというと、データベースに新しいデータが作られるのではなく、？
-- search_post_form.rb
+SearchPostsFormモデルでnewすると入力したデータを@search_formに格納できる
+
+
+## searchメソッドについて
 ```
-class SearchPostsForm
-  include ActiveModel::Model
-  include ActiveModel::Attributes
-
-  attribute :body, :string
-  attribute :comment_body, :string
-  attribute :username, :string
-
-  def search
+- search_posts_form.rb
+　def search
     scope = Post.distinct
-    scope = splited_bodies.map { |splited_body| scope.body_contain(splited_body) }.inject { |result, scp| result.or(scp) } if body.present?
-    scope = scope.comment_body_contain(body) if comment_body.present?
-    scope = scope.username_contain(username) if username.present?
+    scope = scope.body_contain(body) if body.present?
     scope
   end
-  
-  private
-
-  def splited_bodies
-    body.strip.split(/[[:blank:]]+/)
-  end
-  
-end
 ```
+# 謎解き(1)
+## model: search_form
+格納するインスタンスの指定をしている。(renderされており、元々は@search_formを受け取っている)
+```
+   = render 'posts/search_form', search_form: @search_form
+```
+## url: search_posts_path"
+送信先をpostsコントローラーのsearchアクションにしている
 
+## scope: :q,
+???
+
+GETリクエストのパラメータをクエリと呼ぶのが一般的で、省略して"q"とするのが慣例のようですね
 
 ## わからなかったこと
 - フォームオブジェクト
@@ -122,8 +119,11 @@ SQLでないとDBの操作ができません。
 しかし、RailsにはModelにActiveRecordが適用されているおかげで、Rubyを用いてDBからデータを探したり、持ってきたりすることができます。
 どのDBを使用してもRubyで統一できる,Rubyで直感的に書けるなどが利点
 
-## Active Modelとは
+## Active Model::Modelとは 
 データベースを作成しなくてもActiveRecordの機能が使えるモジュール。
+
+## include ActiveModel::Attributesとは
+データ型を指定できる。
 
 ## collection
 resouceルーティングで、基本の7つ以外のルーティングを設定するときに使う。現場rails p.236
