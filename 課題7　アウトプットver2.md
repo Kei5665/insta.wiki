@@ -73,7 +73,6 @@ SearchPostsFormモデルでnewすると入力したデータを@search_formに�
 
 
 ## searchメソッドについて
-Post.distinctは重複するデータを取り除くSQLを発行させる。
 ```
 - search_posts_form.rb
 　def search
@@ -82,6 +81,20 @@ Post.distinctは重複するデータを取り除くSQLを発行させる。
     scope
   end
 ```
+- Post.distinctは全てのポストデータを取ってきて重複するデータを取り除くSQLを発行させる。
+```
+# 発行されるSQL
+SELECT  DISTINCT `posts`.* FROM `posts` WHERE 〜
+```
+次の行からはPostモデルで定義されたscopeを使っているのでまずそれがなんなのか調べる
+```
+1.  scope :body_contain, ->(word) { where('body LIKE ?', "%#{word}%") }
+2.  scope :comment_body_contain, ->(word) { joins(:comments).where('comments.body LIKE ?', "%#{word}%") }
+3.  scope :username_contain, ->(word) { joins(:user).where('username LIKE ?', "%#{word}%") }
+```
+1. 引数のwordをPostテーブルから探す。パターンマッチ演算子。　わかりみSQL 104ページ
+2. ポストテーブルにコメントテーブルを結合して、(引数のwordが入っているコメントがある投稿)を探す。
+3. ポストテーブルにユーザーテーブルを結合して、(引数のwordが入っているユーザー名がある投稿)を探す。
 
 # 謎解き(1)
 ## model: search_form
@@ -105,8 +118,6 @@ spopeオブジェクトに渡した値がname値のプレフィックス(接頭�
 name = "q[name名]"
 
 という形でパラメータが送信されている。
-
-理由は？？？
 
 ## わからなかったこと
 - フォームオブジェクト
