@@ -60,6 +60,8 @@ app/views/posts/search.html.slim (検索一覧)
 フォームで入力した値を受け取り、SearchPostsFormで新しいインスタンスを作っています。
 - application_controller
 ```
+  before_action :set_search_posts_form
+
     # ヘッダー部分（=共通部分）に検索フォームを置くのでApplicationControllerに実装する
   def set_search_posts_form
     @search_form = SearchPostsForm.new(search_post_params)
@@ -71,13 +73,14 @@ app/views/posts/search.html.slim (検索一覧)
 ```
 SearchPostsFormモデルでnewすると入力したデータを@search_formに格納できる
 
-
 ## searchメソッドについて
 ```
 - search_posts_form.rb
-　def search
+  def search
     scope = Post.distinct
-    scope = scope.body_contain(body) if body.present?
+    scope = splited_bodies.map { |splited_body| scope.body_contain(splited_body) }.inject { |result, scp| result.or(scp) } if body.present?
+    scope = scope.comment_body_contain(body) if comment_body.present?
+    scope = scope.username_contain(username) if username.present?
     scope
   end
 ```
@@ -87,6 +90,7 @@ SearchPostsFormモデルでnewすると入力したデータを@search_formに�
 SELECT  DISTINCT `posts`.* FROM `posts` WHERE 〜
 ```
 次の行からはPostモデルで定義されたscopeを使っているのでまずそれがなんなのか調べる
+- models/post.rb
 ```
 1.  scope :body_contain, ->(word) { where('body LIKE ?', "%#{word}%") }
 2.  scope :comment_body_contain, ->(word) { joins(:comments).where('comments.body LIKE ?', "%#{word}%") }
@@ -95,6 +99,17 @@ SELECT  DISTINCT `posts`.* FROM `posts` WHERE 〜
 1. 引数のwordをPostテーブルから探す。パターンマッチ演算子。　わかりみSQL 104ページ
 2. ポストテーブルにコメントテーブルを結合して、(引数のwordが入っているコメントがある投稿)を探す。
 3. ポストテーブルにユーザーテーブルを結合して、(引数のwordが入っているユーザー名がある投稿)を探す。
+
+次は２番目の行の` scope = splited_bodies.map { |splited_body| scope.body_contain(splited_body) }.inject { |result, scp| result.or(scp) } if body.present?`について。重要そうな部分だけ抜き出す。
+```
+  splited_bodies.map do |splited_body| 
+    scope.body_contain(splited_body) 
+  end
+
+  def splited_bodies
+    body.strip.split(/[[:blank:]]+/)
+  end
+```
 
 # 謎解き(1)
 ## model: search_form
