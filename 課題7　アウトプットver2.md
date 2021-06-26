@@ -127,6 +127,10 @@ scope = scope.username_contain(username) if username.present?
 ```
 上記の、コメント、ユーザーの名前も同じ原理で動きます。comment_body_contain(body)はなぜ(comment_body)じゃないのでしょうか？
 
+最後にscopeを返します。
+
+## .includes(:user) .page(params[:page])について
+
 # 謎解き(1)
 ## model: search_form
 格納するインスタンスの指定をしている。(renderされており、元々は@search_formを受け取っている)
