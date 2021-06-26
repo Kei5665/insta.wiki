@@ -102,14 +102,30 @@ SELECT  DISTINCT `posts`.* FROM `posts` WHERE 〜
 
 次は２番目の行の` scope = splited_bodies.map { |splited_body| scope.body_contain(splited_body) }.inject { |result, scp| result.or(scp) } if body.present?`について。重要そうな部分だけ抜き出す。
 ```
-  splited_bodies.map do |splited_body| 
-    scope.body_contain(splited_body) 
-  end
+  scope = splited_bodies.map do |splited_body| 
+              　scope.body_contain(splited_body) 
+          end.inject do |result, scp| 
+              　result.or(scp) 
+          end if body.present?
 
   def splited_bodies
     body.strip.split(/[[:blank:]]+/)
   end
 ```
+ブロックはdo~endの簡潔版
+
+post.dintinctに、stripとsplitを施したデータを入れて、`Post.where(content: 'ドラゴン')`みたいにする。
+
+injectメソッドは折りたたみ演算子。eachで+=を使うときの短くかけるバージョン。rubyチェリー４章参照。result.or(scp)では、条件を足して、`Post.where(content: 'ドラゴン').or(Post.where(content: 'ボール'))`みたいにする。これで空白で区切られた複数の単語で検索できる。
+
+stripメソッドは文字列の先頭と末尾にある空白を除去した文字列を生成して返してくれるStringクラスのメソッド
+
+splitメソッドとは文字列を分割して配列にするためのメソッド。引数を指定しない場合は空白文字で区切られます。posixの空白演算子で全角込みの空白で区切る。
+```
+scope = scope.comment_body_contain(body) if comment_body.present?
+scope = scope.username_contain(username) if username.present?
+```
+上記の、コメント、ユーザーの名前も同じ原理で動きます。comment_body_contain(body)はなぜ(comment_body)じゃないのでしょうか？
 
 # 謎解き(1)
 ## model: search_form
