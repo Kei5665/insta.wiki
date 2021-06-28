@@ -50,9 +50,34 @@ app/views/posts/search.html.slim (検索一覧)
 ## この時点でざっくりまとめる
 入力フォームに入力した値で検索して、検索してきたデータを@postsに入れてviewで繰り返し処理で表示している。
 
+application_controllerで設定したparamsの入った@search_formを今度はposts_controllerのsearchアクション内で、SearchFormクラスで定義したsearchメソッドを使用し、検索する。そして、pageメソッドで検索で取得したページネーション対応の全データを取得。includeは、N+1問題をが起きないように記載
+
 ## この時点で不明なところ
 1. 入力フォームのform_withの詳細
 2. @postsの中身（@serch_form,serch,include(:user）,page(params[:page])が不明)
+
+# 謎解き(1)
+## model: search_form
+格納するインスタンスの指定をしている。(renderされており、元々は@search_formを受け取っている)
+```
+   = render 'posts/search_form', search_form: @search_form
+```
+## url: search_posts_path"
+送信先をpostsコントローラーのsearchアクションにしている
+
+## scope: :q
+- 実際のHTML
+```
+それぞれのname属性が
+name="q[body]"
+name="q[comment_body]"
+name="q[username]
+```
+spopeオブジェクトに渡した値がname値のプレフィックス(接頭語)になっている
+
+name = "q[name名]"
+
+という形でパラメータが送信されている。
 
 # 謎解き(2から)
 
@@ -129,30 +154,10 @@ scope = scope.username_contain(username) if username.present?
 
 最後にscopeを返します。
 
-## .includes(:user) .page(params[:page])について
-
-# 謎解き(1)
-## model: search_form
-格納するインスタンスの指定をしている。(renderされており、元々は@search_formを受け取っている)
-```
-   = render 'posts/search_form', search_form: @search_form
-```
-## url: search_posts_path"
-送信先をpostsコントローラーのsearchアクションにしている
-
-## scope: :q
-- 実際のHTML
-```
-それぞれのname属性が
-name="q[body]"
-name="q[comment_body]"
-name="q[username]
-```
-spopeオブジェクトに渡した値がname値のプレフィックス(接頭語)になっている
-
-name = "q[name名]"
-
-という形でパラメータが送信されている。
+## .page(params[:page])について
+ページネーションを表示させたい時に、使う。
+## .includes(:user)について
+n+1問題を解決するために記載。in演算子が使われる。わかりみSQL105ページ。
 
 ## わからなかったこと
 - フォームオブジェクト
@@ -186,3 +191,7 @@ SQLでないとDBの操作ができません。
 
 ## collection
 resouceルーティングで、基本の7つ以外のルーティングを設定するときに使う。現場rails p.236
+
+## 個人的なコメント
+- SQL自体がわからなかったのでわかりみSQLで勉強。
+- 検索機能のざっくりとした流れがわからなかったので最初はransockを使って検索機能を実装して大体を掴んだ
