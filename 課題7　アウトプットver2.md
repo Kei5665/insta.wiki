@@ -82,7 +82,8 @@ name = "q[name名]"
 # 謎解き(2から)
 
 ## @serch_formについて
-フォームで入力した値を受け取り、SearchPostsFormで新しいインスタンスを作っています。
+SearchPostsFormで新しいインスタンスを作り、フォームで入力した値をオブジェクト化しています。
+
 - application_controller
 ```
   before_action :set_search_posts_form
@@ -97,6 +98,23 @@ name = "q[name名]"
   end
 ```
 SearchPostsFormモデルでnewすると入力したデータを@search_formに格納できる
+```
+- seachモデル
+class SearchPostsForm
+  include ActiveModel::Model
+  include ActiveModel::Attributes
+
+  attribute :body, :string
+  attribute :comment_body, :string
+  attribute :username, :string
+
+  def search
+  ...
+  end
+```
+ActiveModelのModelモジュールを導入しています。これで、ActiveRecordの機能が使えるようになります。
+
+ActiveModelのAttributesモジュールを導入すると、attributeメソッドが使えるようになります。attributeメソッドは、属性名と型を定義することができるメソッドです。今回は、post_content、comment_content、nameをstring型の属性として定義しています。
 
 ## searchメソッドについて
 ```
@@ -193,5 +211,5 @@ SQLでないとDBの操作ができません。
 resouceルーティングで、基本の7つ以外のルーティングを設定するときに使う。現場rails p.236
 
 ## 個人的なコメント
-- SQL自体がわからなかったのでわかりみSQLで勉強。
-- 検索機能のざっくりとした流れがわからなかったので最初はransockを使って検索機能を実装して大体を掴んだ
+- SQL自体がわからなかったのでわかりみSQLで勉強中。
+- 検索機能のざっくりとした流れがわからなかったので最初はransockを使って検索機能を実装して大体の流れを掴んだ
