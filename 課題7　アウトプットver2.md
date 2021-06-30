@@ -145,11 +145,7 @@ SELECT  DISTINCT `posts`.* FROM `posts` WHERE 〜
 
 次は２番目の行の` scope = splited_bodies.map { |splited_body| scope.body_contain(splited_body) }.inject { |result, scp| result.or(scp) } if body.present?`について。重要そうな部分だけ抜き出す。
 ```
-  scope = splited_bodies.map do |splited_body| 
-              　scope.body_contain(splited_body) 
-          end.inject do |result, scp| 
-              　result.or(scp) 
-          end if body.present?
+scope = splited_bodies.map { |splited_body| scope.body_contain(splited_body) }.inject { |result, scp| result.or(scp) } if body.present?
 
   def splited_bodies
     body.strip.split(/[[:blank:]]+/)
